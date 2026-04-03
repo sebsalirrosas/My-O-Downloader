@@ -85,15 +85,27 @@ python main.py download 9781098131067 --no-cache
 
 ## Usage
 
+### How to find the book ID
+
+Every book on O'Reilly has a unique identifier that appears in its URL:
+
+```
+https://learning.oreilly.com/library/view/fluent-python/9781492056348/
+                                                         ↑
+                                                    this is the book ID (ISBN-13)
+```
+
+You can also find it on the book's page — it is the 13-digit number in the URL path. Alternatively, use the `search` command to look up a book and copy its ID from the results.
+
 ### Download a book
 
-You can use the ISBN, book ID, or the full O'Reilly URL:
+You can pass the book ID (ISBN), or the full O'Reilly URL:
 
 ```bash
-# By ISBN
+# By book ID / ISBN
 python main.py download 9781098131067
 
-# By full URL
+# By full URL (the ID is extracted automatically)
 python main.py download "https://learning.oreilly.com/library/view/fluent-python/9781492056348/"
 
 # In PDF format (requires Calibre)
